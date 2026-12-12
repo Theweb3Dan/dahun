@@ -70,7 +70,7 @@ jobs:
         run: forge deploy --non-interactive
 
       - name: Install app on demo site
-        run: forge install --demo-site --confirm-scopes --non-interactive
+        run: forge install --demo-site --confirm-scopes --product Jira --environment development --non-interactive
 
       - name: List installations
         run: forge install list --non-interactive
