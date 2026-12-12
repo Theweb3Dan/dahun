@@ -144,3 +144,9 @@ Thumbnail: `assets/devpost-thumbnail-1200x800.png`.
 - Marketplace publication after hardening and a real clinical-workflow
   review with lab professionals. Dáhùn is a hackathon build with
   fictional data — it is not cleared for clinical use.
+
+
+## Links
+
+- Landing: https://dahun.netlify.app
+- Repo: https://github.com/Theweb3Dan/dahun

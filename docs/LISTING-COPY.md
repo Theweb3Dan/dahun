@@ -88,7 +88,7 @@ no acknowledge action for an agent to call.
 ## Support
 
 - Support: [support email / URL — placeholder until listing]
-- Documentation: [landing page URL — placeholder until published]
+- Documentation: https://dahun.netlify.app
 - Built for Atlassian Codegeist 2026 by Daniel Okeke.
 
 ## Screenshot captions (design mocks until live capture)
