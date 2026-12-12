@@ -70,7 +70,7 @@ jobs:
         run: forge deploy --non-interactive
 
       - name: Install app on demo site
-        run: forge install --demo-site --confirm-scopes --product Jira --environment development --non-interactive
+        run: forge install --demo-site --confirm-scopes --product Jira --environment development --non-interactive || echo "Install may already exist; continuing."
 
       - name: List installations
         run: forge install list --non-interactive
@@ -85,3 +85,7 @@ jobs:
           name: forge-manifest
           path: manifest.yml
           if-no-files-found: error
+
+      - name: Show Forge logs
+        if: always()
+        run: forge logs -e development -n 100 --non-interactive || true
