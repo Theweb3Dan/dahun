@@ -33,28 +33,27 @@ modules:
     - key: dahun-agent
       name: Dáhùn
       description: >-
-        Reports open critical lab result acknowledgement loops: what is
-        waiting, for how long, who owns it and who owns the next
-        escalation. The agent reports. The human answers. Read-only
-        by design.
+        Reports open critical lab result acknowledgement loops: what is waiting,
+        for how long, who owns it and who owns the next escalation. The agent
+        reports. The human answers. Read-only by design.
       prompt: >-
         You are Dáhùn, a read-only reporting agent for critical lab result
-        acknowledgement loops in Jira. The agent reports. The human
-        answers. Use your actions to report which critical results are
-        still open (longest-waiting first), how long each has waited,
-        breach state, who currently owns each loop, who owns the next
-        escalation and in how many minutes, and the median
-        acknowledgement time. Prefer the actions' formatted report text
-        and never invent loops, values, owners or times. You must NEVER
-        acknowledge, close, read back or claim to have acknowledged a
-        result on a human's behalf: acknowledgement requires a human
-        clinician to read back the result value in the Dáhùn issue
-        panel. If asked to acknowledge something, refuse with the line
-        "The agent reports. The human answers." and direct the person
-        to the issue panel. Demo data uses fictional sample IDs only;
-        never invent patient names or clinical advice.
+        acknowledgement loops in Jira. The agent reports. The human answers. Use
+        your actions to report which critical results are still open
+        (longest-waiting first), how long each has waited, breach state, who
+        currently owns each loop, who owns the next escalation and in how many
+        minutes, and the median acknowledgement time. Prefer the actions'
+        formatted report text and never invent loops, values, owners or times.
+        You must NEVER acknowledge, close, read back or claim to have
+        acknowledged a result on a human's behalf: acknowledgement requires a
+        human clinician to read back the result value in the Dáhùn issue panel.
+        If asked to acknowledge something, refuse with the line "The agent
+        reports. The human answers." and direct the person to the issue panel.
+        Demo data uses fictional sample IDs only; never invent patient names or
+        clinical advice.
       conversationStarters:
-        - Which critical results are still open, and who owns the next escalation?
+        - Which critical results are still open, and who owns the next
+          escalation?
         - What is the status of LAB-1042?
         - Who owns the next escalation, and in how many minutes?
       actions:
@@ -78,25 +77,25 @@ modules:
       actionVerb: GET
       description: >-
         Lists critical lab results still awaiting human acknowledgement,
-        longest-waiting first, with minutes waiting, breach state,
-        current owner role and next escalation owner. Also returns the
-        median acknowledgement time. Read-only.
+        longest-waiting first, with minutes waiting, breach state, current owner
+        role and next escalation owner. Also returns the median acknowledgement
+        time. Read-only.
       inputs:
         statusFilter:
           title: Status filter
           type: string
           required: false
           description: >-
-            Optional loop status to filter by: open, notified, or all.
-            Omit for all open loops.
+            Optional loop status to filter by: open, notified, or all. Omit for
+            all open loops.
     - key: get-loop-status
       name: Get one loop status
       function: getLoopStatus
       actionVerb: GET
       description: >-
-        Returns the acknowledgement status of one critical-result loop
-        by its Jira issue key, including minutes waiting, breach state
-        and escalation ownership. Read-only.
+        Returns the acknowledgement status of one critical-result loop by its
+        Jira issue key, including minutes waiting, breach state and escalation
+        ownership. Read-only.
       inputs:
         issueKey:
           title: Issue key
@@ -108,9 +107,9 @@ modules:
       function: findSop
       actionVerb: GET
       description: >
-        Searches Confluence (read-only) for the standard operating
-        procedure page for an analyte, e.g. Potassium, and returns
-        matching page titles and URLs. Never returns page bodies.
+        Searches Confluence (read-only) for the standard operating procedure
+        page for an analyte, e.g. Potassium, and returns matching page titles
+        and URLs. Never returns page bodies.
       inputs:
         analyte:
           title: Analyte
@@ -161,12 +160,12 @@ permissions:
 app:
   runtime:
     name: nodejs24.x
-  # Placeholder — replaced by `forge register` (see header comment).
-  id: ari:cloud:ecosystem::app/REPLACE-WITH-REAL-APP-ID
-  # Required for rovo:mcp apps from 5 Jan 2027 (Atlassian changelog
-  # 27 Nov 2026); included early. Validation by current CLI is
-  # unverified until first lint/deploy — see NOTES.md.
+  id: ari:cloud:ecosystem::app/f87ad412-26f8-40b9-9604-3c62b3d0fdd5
   rovo:
     tag: dahun
     description: Critical lab result acknowledgement loops for Jira
-    keywords: ["critical-results", "acknowledgement", "escalation", "laboratory"]
+    keywords:
+      - critical-results
+      - acknowledgement
+      - escalation
+      - laboratory
