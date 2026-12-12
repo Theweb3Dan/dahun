@@ -30,8 +30,10 @@ export async function listOpenLoops(payload) {
   const { statusFilter } = readInput(payload);
   const { loops, now } = await loadLoopsWithEscalation();
   const summary = summarizeLoops(loops, now);
+  // 'open' means every unacknowledged loop (statuses open + notified);
+  // exact-status filtering only for other values.
   const openLoops =
-    statusFilter && statusFilter !== 'all'
+    statusFilter && statusFilter !== 'all' && statusFilter !== 'open'
       ? summary.openLoops.filter((loop) => loop.status === statusFilter)
       : summary.openLoops;
   return {
