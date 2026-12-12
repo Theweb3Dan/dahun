@@ -69,6 +69,12 @@ jobs:
       - name: Deploy app
         run: forge deploy --non-interactive
 
+      - name: Deploy app to production
+        run: forge deploy -e production --non-interactive
+
+      - name: Install app on Confluence demo site
+        run: forge install --demo-site --confirm-scopes --product Confluence --environment development --non-interactive || echo "Confluence install may already exist; continuing."
+
       - name: Install app on demo site
         run: forge install --demo-site --confirm-scopes --product Jira --environment development --non-interactive || echo "Install may already exist; continuing."
 
