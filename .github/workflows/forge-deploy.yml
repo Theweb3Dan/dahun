@@ -40,6 +40,9 @@ jobs:
       - name: Install Forge CLI
         run: npm install --global @forge/cli@16.1.0
 
+      - name: Disable Forge usage analytics prompt
+        run: forge settings set usage-analytics false
+
       - name: Verify Forge identity
         run: forge whoami --non-interactive
 
