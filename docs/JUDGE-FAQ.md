@@ -64,7 +64,7 @@ seconds after seeding. "Reset demo data" on the project page reseeds.
 - **Rovo / Assignable Agents** — the Dáhùn agent answers "Which
   critical results are still open, and who owns the next escalation?"
   from two read-only actions, with formatted report text.
-- **Atlassian MCP** — the same two actions are exposed as MCP tools
+- **Atlassian MCP** — the same three read-only actions are exposed as MCP tools
   (`list-open-loops`, `get-loop-status`), so external MCP clients get
   the same read-only reporting. External MCP exposure needs site-admin
   enablement; that step is part of the deploy checklist.
@@ -73,7 +73,7 @@ seconds after seeding. "Reset demo data" on the project page reseeds.
 
 Real and tested now: the deterministic core (state machine, read-back,
 escalation, breach/median maths), thresholds, SOP links, audit export,
-agent report/refusal formatting, storage/resolver integration — 53
+agent report/refusal formatting, storage/resolver integration — 62
 passing tests over the exact code the Forge functions call. Design
 mocks (labelled as such) show the intended UI. Not yet live: Forge
 lint/deploy/install on a real site, Rovo activation, MCP exposure,

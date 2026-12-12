@@ -65,13 +65,17 @@ no acknowledge action for an agent to call.
 - **Data stored:** loop state (issue key, sample ID, analyte, value,
   owner roles, thresholds, SOP link, timeline, read-back attempts)
   and the demo clock, in Forge KVS under the `storage:app` scope.
-- **Scopes requested:** `storage:app` (app storage) and
-  `read:jira-work` (issue context for the panel). No write access to
-  Jira issues is requested in this version.
+- **Scopes requested:** `storage:app` (app storage),
+  `read:jira-work` (issue context for the panel), `write:jira-work`
+  (clinician notifications: mention comment + watcher — feature OFF
+  in code until live-verified; no Jira write while the flag is off),
+  and `search:confluence` (read-only SOP page search, titles/URLs
+  only).
 - **No patient names:** the data model carries sample IDs and roles,
   not patient identity. Demo seed data is entirely fictional.
-- **No egress:** the app makes no external network calls; SOP links
-  are stored and displayed, never fetched.
+- **No egress:** no external network calls. Atlassian product APIs
+  only (Jira/Confluence via Forge); SOP links are displayed, and SOP
+  search returns titles/URLs, never page bodies.
 - **Agent safety:** Rovo/MCP actions are read-only (GET). There is no
   acknowledge or close action, and core logic refuses non-human
   actors — acknowledgement requires a signed-in human read-back in

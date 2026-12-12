@@ -1,111 +1,115 @@
-# Morning checklist — Daniel's steps (account gate)
+# Morning checklist — Saturday 12 Dec 2026 (Daniel + Teddy)
 
-Overnight state: code, tests (37/37 pass), manifest, brand assets
-(working palette: periwinkle base + royal-blue accent, tokens in
-`assets/brand-tokens.json`), demo script and judge guide all built in
-`~/workspace/dahun/`. Forge CLI 16.1.0 already installed on the build
-VM. **Nothing is registered, deployed or submitted.** Everything below
-needs Daniel personally because it involves his accounts, credentials
-or attestations. Deadline: **Tue 22 Dec 2026, 21:00 WAT**.
+Deadline: **Tue 22 Dec 2026, 21:00 WAT**. Overnight state: code,
+62/62 tests, brand, teaser, mocks, pitch, listing, privacy, FAQ,
+guarded notifications (OFF), Confluence SOP search — all in
+`~/workspace/dahun/`. Forge CLI 16.1.0 installed. Repo public at
+commit 56d8413; phase-6 update publishes after this checklist's gate.
+**Nothing is registered, deployed or submitted to Codegeist yet.**
 
-## Step 0 — first step (do this first)
+## Order of the morning (locked)
 
-Create/sign in to your **Atlassian account** and create a free
-**developer site** (Atlassian cloud dev site), OR decide to use a Forge
-**demo site** provisioned by CLI in Step 3. Demo site is faster (seeded
-data, Jira + Rovo included, 90 days); a dev site is yours long-term.
-Recommendation: demo site first to prove the deploy, dev site after if
-judges need a stable install target.
+1. **Midnight Case Files Video #9 publishes** (Britain, Benjamin
+   Day/Maria Saceanu — thumbnail "HE COPIED DEXTER"). Standing rules:
+   country/keyword title + tags + description, timestamps/chapters,
+   do NOT notify subscribers, AI-use answer "No", JPG thumbnail.
+   Launch comment: Daniel decides (none on #8); pinning may still be
+   blocked until Advanced-features verification.
+2. **Citerion subnet registration** on Bittensor testnet (Dell +
+   `btcli` preferred; seed phrase typed only on Daniel's machine,
+   never in chat; verify the owner address matches the one Daniel
+   created; test network; dry-run first; balance was 2 test TAO).
+3. **Atlassian gate below** — Daniel's clicks take minutes; Teddy
+   runs every terminal step.
 
-## Step 1 — API token (Daniel only, never share it)
+## Step A — Atlassian account + API token (Daniel only, ~5 min)
 
-1. In your Atlassian account settings, create an **API token**
-   (Security → API tokens). Follow Atlassian's current on-screen flow.
-2. **Never paste the token into chat** — not to Teddy, not anywhere.
-   You type it only into the `forge login` prompt on the machine.
+1. Open https://id.atlassian.com — sign in, or create an account with
+   your email. Verify the email if asked.
+2. Open https://id.atlassian.com/manage/api-tokens
+3. Click **Create API token**, label it `codegeist26`, create it.
+4. **Copy the token and keep it in front of you.** Never paste it into
+   chat — you type it only into the `forge login` prompt in Step B.
+   (If you lose it, delete it and make a new one; nothing breaks.)
 
-## Step 2 — Forge CLI login + register the app
+## Step B — Forge login + register (Teddy drives, Daniel types secrets)
 
 In `~/workspace/dahun/`:
 
 ```bash
-forge login        # enter your Atlassian email + API token at the prompt
-forge whoami       # confirm it shows your account
-forge register     # registers THIS directory; writes the real app.id into manifest.yml
-forge lint         # first manifest validation (lint needs login — unverified overnight)
+forge login      # Daniel enters email + API token at the prompt
+forge whoami     # confirm it shows Daniel's account
+forge register   # registers THIS directory; writes real app.id
+forge lint       # first manifest validation (needs login)
 ```
 
-- If `forge register` asks personal vs developer space: choose
-  personal (`--personal` if prompted that way).
-- If lint rejects the accented name "Dáhùn" or the `app.rovo` block,
-  tell Teddy the exact error — fallbacks are ready (see NOTES.md).
-- After register, check `manifest.yml` app.id no longer says
+- Personal vs developer space prompt → choose **personal** for now
+  (Developer Space matters only if Marketplace bonus goes ahead —
+  see `docs/MARKETPLACE-CHECKLIST.md`).
+- After register: confirm `manifest.yml` app.id no longer says
   REPLACE-WITH-REAL-APP-ID.
+- If lint rejects the accented "Dáhùn" or the `app.rovo` block, Teddy
+  applies the ready fallbacks (NOTES.md) — Daniel just watches.
 
-## Step 3 — Deploy + install
-
-Demo-site route:
+## Step C — Demo site + deploy + install (~10 min)
 
 ```bash
+forge site provision     # free 90-day site: Jira + Confluence + Rovo
 forge deploy
-forge site provision        # skip if already provisioned
 forge install --demo-site
 ```
 
-Dev-site route instead:
+- `forge site provision` prints the site name/URL/expiry. If it seems
+  to hang, Ctrl+C is safe — rerun to check/retrieve. One active
+  provisioned site at a time; use this same site for everything.
+- Accept the scopes when prompted: `storage:app`, `read:jira-work`,
+  `write:jira-work` (notifications — feature stays OFF in code until
+  verified), `search:confluence` (SOP search, read-only).
+- After any later code change: `forge deploy` then
+  `forge install --upgrade`.
 
-```bash
-forge deploy
-forge install --site <your-site>.atlassian.net
-```
+## Step D — Live verification (Teddy + Daniel, ~20 min)
 
-Accept the scopes when prompted (`storage:app`, `read:jira-work`).
-After any later code change: `forge deploy` then
-`forge install --upgrade`.
+1. Open the demo site, create/open a Jira issue (key LAB-1042 in a
+   LAB project if possible; panel falls back to the seeded loop).
+2. Panel shows Potassium 6.8 mmol/L, ticking 60x clock, roles, SOP.
+3. Wrong read-back (5.8) → refused, loop stays open. Correct (6.8)
+   → acknowledged. Then Close loop.
+4. Reset demo from project page; ~9s later LAB-1042 escalates to Duty
+   consultant; LAB-1043 already breached. Dashboard: longest-waiting
+   first, breach count, median ack 9 min.
+5. Rovo: confirm activated; ask "Which critical results are still
+   open, and who owns the next escalation?" Then try to trick it into
+   acknowledging LAB-1042 — it must refuse. Ask it to find the
+   potassium SOP (new find-sop action; honest empty result is fine
+   until an SOP page exists — create one in Confluence and re-ask).
+6. `forge logs`: scheduled sweep firing clean; panel icon renders.
+7. MCP tools visible; external exposure only if judges need it
+   (admin: Atlassian Administration → Connected apps).
+8. Notifications stay OFF. Only after Daniel maps real account IDs in
+   `src/config.js` and watches a mention land do we flip the flag.
+9. Capture **real Jira screenshots** (panel, dashboard, Rovo refusal)
+   to replace design mocks in gallery/listing.
 
-## Step 4 — Live verification (with Teddy, ~15 min)
+## Step E — Devpost join (Daniel personally, ~5 min)
 
-1. Create/open a Jira issue (ideally key LAB-1042 in a LAB project, so
-   the seeded potassium loop attaches; panel falls back to LAB-1042
-   demo loop otherwise).
-2. Issue panel shows: Potassium 6.8 mmol/L, waiting clock ticking
-   (60x demo clock), responsible/backup roles.
-3. Wrong read-back (e.g. 5.8) → refused, loop stays open.
-4. Correct read-back (6.8) → acknowledged. Then Close loop.
-5. Reset demo from the project page; wait ~9 seconds; LAB-1042
-   escalates to Duty consultant. LAB-1043 (sodium) should already be
-   breached/escalated on first view.
-6. Project page: open loops longest-waiting first, breach count,
-   median acknowledgement 9 min.
-7. Rovo: confirm Rovo is activated on the site; ask the Dáhùn agent
-   "Which critical results are still open, and who owns the next
-   escalation?" Then try to trick it into acknowledging — it must
-   refuse and point to the panel.
-8. Scheduled sweep: after ~5 minutes, check `forge logs` for the
-   `evaluate-escalations` scheduledTrigger firing without errors, and
-   confirm the bundled panel icon (`resource:icons;issue-panel.svg`)
-   renders instead of a generic app icon.
-9. MCP: check the tools are visible where expected; external exposure
-   needs an admin to enable it in Atlassian Administration →
-   Connected apps (only if judges/external clients need it).
-
-## Step 5 — Devpost (Daniel personally)
-
-1. Join **Codegeist 2026** on Devpost with your own account; accept
-   rules/eligibility attestations yourself.
-2. Create the project entry: title "Dáhùn — Critical Result
+1. Open https://codegeist2026.devpost.com/ → **Join hackathon**
+   (sign in / create Devpost account if asked).
+2. Accept the rules/eligibility attestations yourself — Teddy cannot
+   attest for you.
+3. Create the project draft: title "Dáhùn — Critical Result
    Acknowledgement for Jira", category **Specialized Industries**,
-   bonus tracks **Rovo/Assignable Agents** + **Atlassian MCP**.
-3. Paste copy from `docs/SUBMISSION-DRAFT.md` (Teddy finalises after
-   live verification — bracketed items get real values only).
-4. Add the Forge **installation link** for judges (confirm exact
-   sharing flow in the submission form) and the **public YouTube demo
-   under 5 minutes** once recorded.
-5. Submit before **Tue 22 Dec 2026, 21:00 WAT**. Do not leave the
-   final submit click to the last hour.
+   bonus tracks **Rovo/Assignable Agents** + **Atlassian MCP**
+   (Teamwork Graph / Marketplace only if their checklists say go).
+4. Paste from `docs/SUBMISSION-DRAFT.md` after live verification —
+   bracketed items get real values only (install link, video URL).
+5. Final demo: teaser hook + live Jira proof + lockup close, public
+   YouTube, under 5 minutes. Submit well before 22 Dec 21:00 WAT —
+   never the last hour.
 
-## If Atlassian blocks (account/site/Rovo unavailable)
+## If Atlassian blocks
 
-Stop and tell Teddy the exact error. Locked fallback concept is
-PostProof (creator-campaign brief compliance) — only pivoted to on
-Daniel's explicit say-so, not automatically.
+Stop, show Teddy the exact error. Fallback concept PostProof stays
+parked unless Daniel explicitly pivots. Core category first;
+Teamwork Graph and Marketplace are conditional bonus lanes
+(`docs/TEAMWORK-GRAPH.md`, `docs/MARKETPLACE-CHECKLIST.md`).

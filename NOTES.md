@@ -128,3 +128,64 @@ Phase-2 UNVERIFIED additions:
     Frontend urgency colours are semantic-appearance mappings at the
     top of `src/frontend/index.jsx` (`URGENCY_APPEARANCE`,
     `ESCALATION_APPEARANCE`) — UI Kit allows no hex colours.
+
+## Phase 6 (12 Dec 2026, still pre-account)
+
+Added: guarded clinician notifications (`src/notify.js`, flag OFF in
+`src/config.js`, wired into scheduled sweep + acknowledgement
+resolver), Confluence SOP search (`src/confluence.js` + read-only
+`find-sop` Rovo/MCP action), `@forge/api` 8.6.0 adapter
+(`src/forge-clients.js`, the only @forge/api caller), Teamwork Graph
+and Marketplace research docs, click-by-click morning runbook.
+Tests: **62 pass, 0 fail** (9 new in `test/phase6.test.js`, mocked
+Jira/Confluence clients; integration action-list assertion updated
+for find-sop, no-acknowledge invariant intact).
+
+Official doc sources used (phase 6):
+
+- Forge Jira automation tutorial (`write:jira-work` for Add comment;
+  `api.asApp().requestJira` + `route`) —
+  https://developer.atlassian.com/platform/forge/automate-jira-using-triggers/
+- Jira issue comments REST v3 (POST /rest/api/3/issue/{id}/comment,
+  ADF body, classic scope write:jira-work) —
+  https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issue-comments/
+- Jira issue watchers REST v2 (POST /rest/api/2/issue/{id}/watchers,
+  bare JSON-string account ID body, write:jira-work; needs "Allow
+  users to watch issues" ON + Manage watcher list permission) —
+  https://developer.atlassian.com/cloud/jira/platform/rest/v2/api-group-issue-watchers/
+- ADF structure (mention inline node) —
+  https://developer.atlassian.com/cloud/jira/platform/apis/document/structure/
+- Confluence CQL searching —
+  https://developer.atlassian.com/cloud/confluence/advanced-searching-using-cql/
+- Scope equivalences (`search:confluence` = "Search Confluence") —
+  https://developer.atlassian.com/platform/adopting-forge-from-connect/connect-to-oauth2-scope-equivalences/
+- requestConfluence / route encoding —
+  https://developer.atlassian.com/platform/forge/apis-reference/fetch-api-product.requestconfluence/
+- Teamwork Graph changelog (Preview, granular read:graph scopes) —
+  https://developer.atlassian.com/platform/teamwork-graph/changelog/
+- requestTeamworkGraph + tutorial (silent-empty on missing scopes) —
+  https://developer.atlassian.com/platform/forge/apis-reference/ui-api-bridge/requestTeamworkGraph/
+  and https://developer.atlassian.com/platform/forge/call-the-teamwork-graph-api/
+- Marketplace listing / security workflow / Developer Space —
+  https://developer.atlassian.com/platform/marketplace/listing-forge-apps/
+  https://developer.atlassian.com/platform/marketplace/app-approval-security-workflow/
+  https://developer.atlassian.com/platform/forge/developer-space/publish-developer-space/
+- Codegeist bonuses (Teamwork Graph; Marketplace published OR
+  submitted-for-listing with review-ticket link) —
+  https://codegeist2026.devpost.com/
+
+Phase-6 UNVERIFIED additions (live site required):
+
+19. Mention in an app-authored comment actually notifies the
+    clinician; watcher add succeeds under app-user permissions and
+    site watcher config. Notifications stay OFF until Daniel maps
+    real account IDs and watches one land.
+20. Confluence search asApp returns SOP pages on the demo site
+    (app-user view permissions, CQL relevance, _links shape).
+    Honest empty state until an SOP page exists.
+21. New scopes (`write:jira-work`, `search:confluence`) accepted at
+    install; find-sop action payload shape (read defensively).
+22. Teamwork Graph: NOT implemented — conditional go after core
+    deploy (docs/TEAMWORK-GRAPH.md). Marketplace: NOT submitted —
+    conditional go via submitted-for-listing review ticket
+    (docs/MARKETPLACE-CHECKLIST.md). Neither is claimed in copy.

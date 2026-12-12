@@ -17,7 +17,10 @@ not cleared for clinical use.
    **[INSTALLATION LINK — added after deploy]**
 2. Choose a Jira Cloud site you administer (a fresh/free site is
    fine) and install the app, accepting the requested scopes:
-   `storage:app` (loop state) and `read:jira-work` (issue context).
+   `storage:app` (loop state), `read:jira-work` (issue context),
+   `write:jira-work` (clinician notifications, OFF in code until
+   live-verified — no Jira write happens while the flag is off),
+   `search:confluence` (read-only SOP search).
 3. In that site, create or open any Jira issue. For the closest match
    to the demo, use a project with key `LAB` and an issue `LAB-1042`;
    if that issue doesn't exist, the panel falls back to the seeded

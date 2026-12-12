@@ -47,7 +47,7 @@ acknowledge action, not just by prompt wording.
 | `icons/issue-panel.svg` | Bundled panel icon referenced by manifest (`resource:icons;issue-panel.svg`). |
 | `src/frontend/index.jsx` | UI Kit issue panel + project page (one resource, context-switched). |
 | `manifest.yml` | Forge manifest: issue panel, project page, Rovo agent, MCP, actions, scopes. **`app.id` is a placeholder** until registration. |
-| `test/` | 53 tests (`node --test test/*.test.js`): core + thresholds/SOP/audit + Rovo agent report/refusal + integration tests with mocked Forge KVS/resolver (`test/integration.test.js`, stubs in `test/helpers/`). |
+| `test/` | 62 tests (`node --test test/*.test.js`): core + thresholds/SOP/audit + Rovo agent report/refusal + guarded notifications/Confluence SOP search (mocked clients) + integration tests with mocked Forge KVS/resolver (`test/integration.test.js`, stubs in `test/helpers/`). |
 | `NOTES.md` | Forge doc sources + everything unverified without a live site. |
 | `docs/SUBMISSION-DRAFT.md` | Devpost submission draft (honest, no fabricated metrics). |
 | `docs/MORNING-CHECKLIST.md` | Exact account/deploy steps for Daniel. |
@@ -62,7 +62,7 @@ acknowledge action, not just by prompt wording.
 ## Test
 
 ```bash
-npm test        # node --test — 53 tests, no Forge account needed
+npm test        # node --test — 62 tests, no Forge account needed
 ```
 
 ## Install / deploy (placeholders until account gate is cleared)

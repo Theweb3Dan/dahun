@@ -53,22 +53,29 @@ The manifest requests exactly two scopes:
 | --- | --- |
 | `storage:app` | Forge KVS persistence for loop state and the demo clock (the two keys above). |
 | `read:jira-work` | Read Jira issue context so the issue panel knows which issue it is rendering on. Read-only. |
+| `write:jira-work` | Clinician notifications only: issue comment mentioning the responsible clinician + add watcher on escalation/acknowledgement. **Feature is OFF in code (`src/config.js`) until live-verified**; while off, no Jira write is attempted. Role→account-ID mapping is explicit config; no users are invented. |
+| `search:confluence` | Read-only CQL search for the analyte's SOP page (titles + URLs only, never page bodies, never creates/edits content). |
 
 That is all. In particular:
 
-- **No egress.** The app makes no outbound network calls and requests
-  no external-fetch permission. SOP links are displayed, never fetched.
-- **No write access to Jira work.** Dáhùn does not create, edit,
-  comment on, or transition issues in this build. (Jira-native routing
-  via assignee/watchers/subtasks is roadmap and would need
-  `write:jira-work`, requested only if/when built.)
+- **No egress.** No outbound calls to external hosts and no
+  external-fetch permission. The only API calls are Atlassian product
+  APIs via Forge (Jira comments/watchers when notifications are
+  enabled; Confluence SOP search). SOP page bodies are never fetched.
+- **Jira writes are notification-only and OFF by default.** The sole
+  writes in the codebase are an issue comment mentioning the
+  responsible clinician and adding them as a watcher, gated by
+  `NOTIFICATIONS_ENABLED` in `src/config.js` (false until
+  live-verified) and an explicit role→account-ID map. Dáhùn never
+  transitions issues, edits fields, or acknowledges for a human.
 - **No external SMS, email, or paging.** Routing and escalation happen
   inside Jira.
 
 ## Agent and MCP safety
 
-- The Rovo agent and the MCP tools expose the same two actions,
-  `list-open-loops` and `get-loop-status`. Both are **GET (read-only)**.
+- The Rovo agent and the MCP tools expose the same three actions,
+  `list-open-loops`, `get-loop-status` and `find-sop` (Confluence SOP
+  search). All are **GET (read-only)**.
 - **There is no acknowledge or close action** for an agent or MCP
   client to call. The capability does not exist, rather than existing
   and being discouraged by prompt wording.

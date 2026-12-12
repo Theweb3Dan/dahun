@@ -69,7 +69,7 @@ model: `docs/PRIVACY-SECURITY.md`; anticipated judge questions:
 - **Pure deterministic core**: the loop state machine
   (open → notified → acknowledged → closed), escalation thresholds,
   breach and median maths live in dependency-free JavaScript with all
-  time injected, covered by 53 tests (`node --test`): core logic,
+  time injected, covered by 62 tests (`node --test`): core logic,
   thresholds/SOP/audit, agent report/refusal, and integration tests
   over storage and resolvers with mocked Forge APIs — including
   wrong-read-back-stays-open and agent-cannot-acknowledge.
@@ -78,7 +78,9 @@ model: `docs/PRIVACY-SECURITY.md`; anticipated judge questions:
   evaluated on read and by a `fiveMinute` `scheduledTrigger` sweep.
 - **Rovo agent + `rovo:mcp`**: two GET-only actions shared by the agent
   and MCP. Read-only by construction.
-- Minimal scopes: `storage:app`, `read:jira-work`.
+- Scopes: `storage:app`, `read:jira-work`, `write:jira-work`
+  (clinician notifications — code flag OFF until live-verified),
+  `search:confluence` (read-only SOP search).
 
 [Installation link: added after deploy]
 [Demo video: under 5 minutes, added after recording]
@@ -119,7 +121,7 @@ Thumbnail: `assets/devpost-thumbnail-1200x800.png`.
 - A complete acknowledgement loop — clock, routing, read-back,
   escalation, dashboard, agent reporting — with the human-answers
   invariant enforced at every layer.
-- 53 passing tests over the exact logic the Forge resolvers call,
+- 62 passing tests over the exact logic the Forge resolvers call,
   including integration tests for storage, read-back and the agent
   surface.
 - [Anything from live testing: added only once true.]

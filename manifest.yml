@@ -60,13 +60,15 @@ modules:
       actions:
         - list-open-loops
         - get-loop-status
+        - find-sop
   rovo:mcp:
     - key: dahun-mcp
       name: Dáhùn MCP
       tools:
         - list-open-loops
         - get-loop-status
-  # Both actions are GET (read-only). There is deliberately NO
+        - find-sop
+  # All actions are GET (read-only). There is deliberately NO
   # acknowledge/close action: agents and MCP clients cannot close a
   # loop because the capability does not exist.
   action:
@@ -101,6 +103,20 @@ modules:
           type: string
           required: true
           description: The Jira issue key, for example LAB-1042.
+    - key: find-sop
+      name: Find SOP page for an analyte
+      function: findSop
+      actionVerb: GET
+      description: >
+        Searches Confluence (read-only) for the standard operating
+        procedure page for an analyte, e.g. Potassium, and returns
+        matching page titles and URLs. Never returns page bodies.
+      inputs:
+        analyte:
+          title: Analyte
+          type: string
+          required: true
+          description: The analyte name, for example Potassium.
   # Background escalation sweep (verified manifest syntax, official
   # scheduled-trigger module docs; interval fiveMinute). Idempotent:
   # evaluateEscalation only advances loops past their thresholds.
@@ -118,6 +134,8 @@ modules:
       handler: actions.listOpenLoops
     - key: getLoopStatus
       handler: actions.getLoopStatus
+    - key: findSop
+      handler: actions.findSop
 
 resources:
   - key: main
@@ -131,6 +149,14 @@ permissions:
     - storage:app
     # Read Jira issue context for the panel.
     - read:jira-work
+    # Clinician notifications: issue comments with mentions + watchers
+    # (official Jira REST docs; see NOTES.md Phase 6). Declared now so
+    # enabling needs no re-consent, but the feature is OFF in
+    # src/config.js until live-verified — no Jira write happens while
+    # the flag is off.
+    - write:jira-work
+    # Confluence SOP search (read-only CQL search; official scope).
+    - search:confluence
 
 app:
   runtime:

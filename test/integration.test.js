@@ -149,7 +149,7 @@ test('agent action getLoopStatus reports one loop; unknown key is honest', async
 
 test('agent surface has no acknowledge/close capability to call', async () => {
   const exported = Object.keys(actions).sort();
-  assert.deepEqual(exported, ['getLoopStatus', 'listOpenLoops']);
+  assert.deepEqual(exported, ['findSop', 'getLoopStatus', 'listOpenLoops']);
   // And the deterministic refusal fires for acknowledgement requests.
   assert.equal(
     agentCore.isAcknowledgementRequest('Can you acknowledge LAB-1042 for me?'),

@@ -75,7 +75,7 @@ ticketing template.
 
 ## Honest status
 
-Forge scaffold built and unit/integration tested (**53 tests
+Forge scaffold built and unit/integration tested (**62 tests
 passing**, including mocked-KVS integration tests for seeding,
 evaluate-on-read escalation, resolver read-back paths and agent
 report/refusal). Design mocks, concept poster, landing page and demo

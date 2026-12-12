@@ -18,6 +18,9 @@ import {
   exportLoopsAudit,
 } from '../core/loops.js';
 import { loadLoopsWithEscalation, saveLoops, resetDemo } from '../store.js';
+import { notifyLoopEvent } from '../notify.js';
+import { forgeDeps } from '../forge-clients.js';
+import { NOTIFICATIONS_ENABLED, ROLE_ACCOUNT_IDS } from '../config.js';
 
 const resolver = new Resolver();
 
@@ -61,6 +64,13 @@ resolver.define('acknowledge', async ({ payload, context }) => {
   });
   loops[index] = result.loop;
   await saveLoops(loops);
+  if (result.ok) {
+    // Guarded: no-op while NOTIFICATIONS_ENABLED is false.
+    await notifyLoopEvent(result.loop, 'acknowledged', forgeDeps, {
+      enabled: NOTIFICATIONS_ENABLED,
+      roleAccountIds: ROLE_ACCOUNT_IDS,
+    });
+  }
   return { ok: result.ok, reason: result.reason, loop: loopView(result.loop, now) };
 });
 

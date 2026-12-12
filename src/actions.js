@@ -11,6 +11,9 @@
 
 import { summarizeLoops, elapsedMinutes, isBreached, nextEscalationOwner, minutesToNextEscalation } from './core/loops.js';
 import { loadLoopsWithEscalation } from './store.js';
+import { findSopPages } from './confluence.js';
+import { forgeDeps } from './forge-clients.js';
+import { SOP_SPACE_KEY } from './config.js';
 import {
   AGENT_SAFETY_LINE,
   formatOpenLoopsReport,
@@ -65,4 +68,17 @@ export async function getLoopStatus(payload) {
   };
   status.report = formatLoopStatusReport(status);
   return status;
+}
+
+/** find-sop: read-only Confluence SOP search for an analyte. */
+export async function findSop(payload) {
+  const { analyte } = readInput(payload);
+  if (!analyte) {
+    return { ok: false, reason: 'analyte-required', results: [] };
+  }
+  const result = await findSopPages(analyte, forgeDeps, { spaceKey: SOP_SPACE_KEY });
+  return {
+    ...result,
+    note: `Read-only SOP search. ${AGENT_SAFETY_LINE}`,
+  };
 }

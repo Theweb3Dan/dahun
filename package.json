@@ -1,12 +1,13 @@
 {
   "dependencies": {
+    "@forge/api": "^8.6.0",
     "@forge/bridge": "^7.5.0",
     "@forge/kvs": "^2.1.4",
     "@forge/react": "^12.6.1",
     "@forge/resolver": "^2.0.2",
     "react": "^18.3.1"
   },
-  "description": "D\u00e1h\u00f9n \u2014 Critical results, answered. Critical lab result acknowledgement for Jira (Atlassian Forge).",
+  "description": "Dáhùn — Critical results, answered. Critical lab result acknowledgement for Jira (Atlassian Forge).",
   "name": "dahun",
   "private": true,
   "scripts": {
