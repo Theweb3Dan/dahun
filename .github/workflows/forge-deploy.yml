@@ -50,13 +50,12 @@ jobs:
         shell: bash
         run: |
           forge developer-spaces list --non-interactive || true
-          forge developer-spaces create "Daniel Okeke" --non-interactive || echo "Developer Space may already exist; continuing."
 
       - name: Register app if manifest still has placeholder ID
         shell: bash
         run: |
           if grep -q "REPLACE-WITH-REAL-APP-ID" manifest.yml; then
-            forge register --personal -y --non-interactive
+            forge register -s 10b0e452-0044-40a5-8b51-54e865984789 -y --non-interactive
           else
             echo "Manifest already has a real app.id; skipping register."
           fi
