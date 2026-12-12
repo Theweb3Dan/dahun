@@ -1,0 +1,27 @@
+{
+  "_note": "Palette: soft periwinkle base + royal-blue accent (Daniel's reference 2 system). Typography treatment (Daniel, 12 Dec 2026): reference 1 style — huge bold ink grotesque, tight tracking/leading, stacked lockup, small uppercase eyebrow labels, blue accent dot, pill CTA. Our own words only; no reference branding/copy/photos/layout copied. Edit tokens here, then re-run: python3 scripts/make-assets.py.",
+  "color": {
+    "brandAccentCritical": "#E63946",
+    "brandInk": "#101828",
+    "brandMutedOnPrimary": "#DCE6F7",
+    "brandOnPrimary": "#FFFFFF",
+    "brandPrimary": "#245BFF",
+    "brandPrimaryDeep": "#101828",
+    "brandSurface": "#FFFFFF",
+    "criticalRed": "#E63946",
+    "deeperPeriwinkle": "#B9CBEF",
+    "ink": "#101828",
+    "mistPeriwinkle": "#DCE6F7",
+    "royalBlue": "#245BFF",
+    "successGreen": "#0E7C66",
+    "warningAmber": "#F59E0B",
+    "white": "#FFFFFF"
+  },
+  "type": {
+    "fontFamily": "Liberation Sans (Helvetica-style grotesque) display/bold + Noto Sans regular",
+    "fontDisplayPath": "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
+    "fontBoldPath": "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
+    "fontRegularPath": "/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf",
+    "treatment": "Huge tight-tracked stacked lockup, uppercase eyebrow labels, blue accent dot, stat proof labels, royal pill CTA (reference-1 typography style, own words)."
+  }
+}
