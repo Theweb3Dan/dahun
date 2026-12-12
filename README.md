@@ -3,7 +3,7 @@
 **Critical lab result acknowledgement for Jira** (Atlassian Forge app,
 built for Codegeist 2026, Specialized Industries — healthcare).
 
-- **Landing:** https://dahun.netlify.app
+- **Landing:** https://dahun-tau.vercel.app
 - **Repo:** https://github.com/Theweb3Dan/dahun
 
 Dáhùn means "answer" or "respond" in Yoruba. In the lab, a critical

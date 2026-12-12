@@ -148,5 +148,5 @@ Thumbnail: `assets/devpost-thumbnail-1200x800.png`.
 
 ## Links
 
-- Landing: https://dahun.netlify.app
+- Landing: https://dahun-tau.vercel.app
 - Repo: https://github.com/Theweb3Dan/dahun
