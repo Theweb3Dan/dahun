@@ -33,12 +33,12 @@ beforeEach(() => {
 
 /** Advance the 60x demo clock by simulated minutes without waiting. */
 function advanceDemoClock(simulatedMinutes) {
-  const clock = kvsMap().get('dahun:demo-clock');
+  const clock = kvsMap().get('dahun-demo-clock');
   assert.ok(clock, 'demo clock must exist before advancing');
   // 1 real second = 1 simulated minute, so shifting startRealMs back
   // by N seconds moves simulated now forward by N minutes.
   clock.startRealMs -= simulatedMinutes * 1000;
-  kvsMap().set('dahun:demo-clock', clock);
+  kvsMap().set('dahun-demo-clock', clock);
 }
 
 test('store seeds fictional demo loops on empty KVS and persists them', async () => {
@@ -48,8 +48,8 @@ test('store seeds fictional demo loops on empty KVS and persists them', async ()
     loops.map((l) => l.issueKey).sort(),
     ['LAB-1039', 'LAB-1042', 'LAB-1043', 'LAB-1044'],
   );
-  assert.ok(kvsMap().has('dahun:loops'), 'seed is written back to KVS');
-  assert.ok(kvsMap().has('dahun:demo-clock'), 'demo clock is initialised');
+  assert.ok(kvsMap().has('dahun-loops'), 'seed is written back to KVS');
+  assert.ok(kvsMap().has('dahun-demo-clock'), 'demo clock is initialised');
   // Second load returns the persisted set, not a reseed.
   const again = await store.loadLoops();
   assert.deepEqual(again.map((l) => l.id), loops.map((l) => l.id));
@@ -66,7 +66,7 @@ test('evaluate-on-read escalates due loops and persists the change', async () =>
   assert.equal(sodium.escalationLevel, 2, 'sodium jumps to duty manager level');
   assert.ok(potassium.timeline.some((e) => e.type === 'escalated'));
   // Persisted: a fresh read sees the escalation without re-evaluating.
-  const persisted = kvsMap().get('dahun:loops');
+  const persisted = kvsMap().get('dahun-loops');
   assert.equal(
     persisted.find((l) => l.issueKey === 'LAB-1042').escalationLevel,
     1,
