@@ -16,7 +16,11 @@
 // user. Consequence, documented honestly: SOP search returns only
 // pages the app user can view, and comments are authored by the app.
 
-import api, { route } from '@forge/api';
+import apiModule, { route as routeExport } from '@forge/api';
+
+// Forge bundler CJS interop: defaults may arrive as namespace objects.
+const api = apiModule?.default ?? apiModule;
+const route = routeExport ?? apiModule?.route;
 
 async function expectOk(response, what) {
   if (response.status < 200 || response.status >= 300) {

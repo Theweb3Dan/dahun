@@ -3,7 +3,10 @@
 // core logic so the safety invariants (human-only acknowledgement,
 // deterministic read-back) hold regardless of what the UI sends.
 
-import Resolver from '@forge/resolver';
+import ResolverModule from '@forge/resolver';
+
+// Forge bundler CJS interop: default may arrive as namespace object.
+const Resolver = ResolverModule?.default ?? ResolverModule;
 import {
   acknowledgeLoop,
   closeLoop,
