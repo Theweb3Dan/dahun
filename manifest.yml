@@ -168,4 +168,4 @@ app:
       - critical-results
       - acknowledgement
       - escalation
-      - laboratory
+      - lab
