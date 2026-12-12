@@ -105,7 +105,14 @@ const IssuePanel = () => {
     return () => clearInterval(timer);
   }, []);
 
-  if (!data) return <Spinner label="Loading Dáhùn" />;
+  if (!data) {
+    return (
+      <Stack space="space.100">
+        <Spinner label="Loading Dáhùn" />
+        {message ? <Text>{message.text}</Text> : null}
+      </Stack>
+    );
+  }
   if (!data.loop) {
     return (
       <Stack space="space.100">

@@ -1,8 +1,8 @@
 // Storage + demo-clock adapter between the pure core logic and Forge KVS.
 //
 // Data model (KVS, scope storage:app):
-//   dahun:loops        -> array of loop objects (demo scale; see NOTES.md)
-//   dahun:demo-clock   -> { startRealMs, startSimulatedMs, speed }
+//   dahun-loops        -> array of loop objects (demo scale; see NOTES.md)
+//   dahun-demo-clock   -> { startRealMs, startSimulatedMs, speed }
 //
 // Escalation is evaluated on every read/write ("evaluate-on-read") and
 // by a fiveMinute scheduledTrigger sweep (src/scheduled.js), so loops
@@ -14,8 +14,8 @@ import { kvs } from '@forge/kvs';
 import { evaluateEscalation, createDemoClock } from './core/loops.js';
 import { seedLoops } from './core/seed.js';
 
-const LOOPS_KEY = 'dahun:loops';
-const CLOCK_KEY = 'dahun:demo-clock';
+const LOOPS_KEY = 'dahun-loops';
+const CLOCK_KEY = 'dahun-demo-clock';
 export const DEMO_SPEED = 60; // 1 real second = 1 simulated minute
 
 async function loadClockState() {
