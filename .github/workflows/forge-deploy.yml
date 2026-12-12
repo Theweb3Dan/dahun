@@ -46,6 +46,12 @@ jobs:
       - name: Verify Forge identity
         run: forge whoami --non-interactive
 
+      - name: Ensure Developer Space exists
+        shell: bash
+        run: |
+          forge developer-spaces list --non-interactive || true
+          forge developer-spaces create "Daniel Okeke" --non-interactive || echo "Developer Space may already exist; continuing."
+
       - name: Register app if manifest still has placeholder ID
         shell: bash
         run: |
