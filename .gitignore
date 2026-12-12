@@ -1,8 +1,0 @@
-node_modules/
-.env
-.env.*
-*.pem
-*.key
-id_rsa*
-.DS_Store
-__pycache__/
